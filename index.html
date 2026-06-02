@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Call Home Wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Call Home Wheel</h1>
+  <p>Weekly student picks — resets automatically every month</p>
+</header>
+
+<!-- Class selector -->
+<div class="class-bar">
+  <label class="class-label" for="classSelect">Class</label>
+  <select id="classSelect"></select>
+</div>
+
+<!-- Tab nav -->
+<div class="tabs">
+  <button class="tab-btn active" data-tab="spinView">🎡 Spin</button>
+  <button class="tab-btn" data-tab="editView">✏️ Edit Students</button>
+</div>
+
+<!-- ── SPIN VIEW ── -->
+<div class="view active" id="spinView">
+
+  <div class="wheel-panel">
+    <div class="wheel-wrap">
+      <canvas id="wheel" width="420" height="420"></canvas>
+      <div class="pointer"></div>
+    </div>
+    <button id="spinBtn">Spin the Wheel</button>
+  </div>
+
+  <div class="side">
+
+    <!-- Quick add -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Students</span>
+        <span class="badge" id="countBadge">0 / 0</span>
+      </div>
+      <div class="input-row">
+        <input id="nameInput" type="text" placeholder="Add a student…" maxlength="40" autocomplete="off">
+        <button class="btn-primary" id="addBtn">Add</button>
+      </div>
+      <ul id="studentList"></ul>
+      <button class="btn-ghost" id="resetBtn">↺ Restore all students</button>
+      <div id="resetNotice"></div>
+    </div>
+
+    <!-- Log -->
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title">Today's picks</span>
+        <button id="clearLogBtn">Clear</button>
+      </div>
+      <ul id="logList"><li class="empty-msg">No picks yet</li></ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ── EDIT VIEW ── -->
+<div class="view" id="editView">
+  <div class="edit-container">
+
+    <!-- Manage classes -->
+    <div class="bulk-card">
+      <h3>Manage Classes</h3>
+      <ul id="classList"></ul>
+      <div class="class-add-row">
+        <input id="newClassName" type="text" class="edit-class-input" placeholder="New class name…" maxlength="40">
+        <button class="btn-primary" id="addClassBtn">Add Class</button>
+      </div>
+      <div class="edit-footer" style="margin-top:12px;">
+        <button class="btn-primary" id="saveClassNamesBtn">Save class names</button>
+      </div>
+    </div>
+
+    <div class="edit-header">
+      <div>
+        <h2>Edit Student List</h2>
+        <p>Rename, toggle, or bulk-paste students for the selected class</p>
+      </div>
+    </div>
+
+    <!-- Bulk paste -->
+    <div class="bulk-card">
+      <h3>Bulk add — paste a list</h3>
+      <textarea id="bulkInput" placeholder="Paste names here, one per line:&#10;Alice Johnson&#10;Bob Smith&#10;Carol White"></textarea>
+      <div class="bulk-actions">
+        <button class="btn-primary" id="bulkAddBtn">Add all to list</button>
+        <button class="btn-ghost" style="width:auto;margin:0;" id="bulkReplaceBtn">Replace entire list</button>
+      </div>
+    </div>
+
+    <!-- Full editable list -->
+    <div class="full-list-card">
+      <h3>All students</h3>
+      <ul id="fullStudentList"></ul>
+      <div class="edit-footer">
+        <button class="btn-primary" id="saveNamesBtn">Save changes</button>
+        <button class="btn-ghost" style="width:auto;margin:0;" id="restoreAllBtn">Restore all to wheel</button>
+        <button class="btn-danger" id="clearAllBtn">Clear all students</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Winner overlay -->
+<div id="winnerOverlay">
+  <div class="winner-box">
+    <div class="winner-emoji">📞</div>
+    <div class="winner-label">Call home this week</div>
+    <div class="winner-name" id="winnerName"></div>
+  </div>
+  <div class="winner-actions">
+    <button id="keepBtn">Keep on wheel</button>
+    <button id="removeBtn">✓ Mark called &amp; remove</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
